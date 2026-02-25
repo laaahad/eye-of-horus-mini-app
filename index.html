@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چشم هوروس</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .menu-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+        .menu-item .emoji {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .status-bar {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>𓂀 چشم هوروس</h1>
+        
+        <div id="main-menu">
+            <div class="menu-grid">
+                <div class="menu-item" onclick="alert('عددشناسی')">
+                    <span class="emoji">🔢</span>
+                    <span>عددشناسی</span>
+                </div>
+                <div class="menu-item" onclick="alert('کریپتو')">
+                    <span class="emoji">🚀</span>
+                    <span>کریپتو</span>
+                </div>
+                <div class="menu-item" onclick="alert('رویاها')">
+                    <span class="emoji">💭</span>
+                    <span>رویاها</span>
+                </div>
+                <div class="menu-item" onclick="alert('دانش')">
+                    <span class="emoji">📚</span>
+                    <span>دانش</span>
+                </div>
+            </div>
+            
+            <div class="status-bar">
+                🤖 مغز متفکر فعال
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // تمام صفحه
+        tg.MainButton.text = "بستن";
+        tg.MainButton.show();
+        tg.MainButton.onClick(() => tg.close());
+    </script>
+</body>
+</html>
